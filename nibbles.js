@@ -5,17 +5,21 @@
   const ROWS = 50;
   const CELL = 10;
 
+  // Paleta IBM/QBasic de 16 colores usada por NIBBLES.BAS:
+  // normal: DATA 14, 13, 12, 1, 15, 4
+  // snake1, snake2, walls, background, dialog foreground, dialog background
   const COLORS = {
     black: "#000000",
-    white: "#ffffff",
-    gray: "#aaaaaa",
-    wall: "#55ffff",
-    sammy: "#ffff55",
-    jake: "#55ffff",
-    food: "#ffffff",
-    score: "#ffffff",
-    danger: "#ff5555",
-    level: "#55ff55"
+    gray: "#AAAAAA",
+    bg: "#0000AA",        // QBasic 1: blue
+    dialogBg: "#AA0000",  // QBasic 4: red
+    wall: "#FF5555",      // QBasic 12: light red
+    jake: "#FF55FF",      // QBasic 13: light magenta
+    sammy: "#FFFF55",     // QBasic 14: yellow
+    white: "#FFFFFF",     // QBasic 15: bright white
+    food: "#FFFF55",      // numbers are printed in snake1 color
+    score: "#FFFFFF",
+    level: "#FFFFFF"
   };
 
   const DIR = {
@@ -441,7 +445,7 @@
 
   function draw() {
     if (!game) return;
-    ctx.fillStyle = COLORS.black;
+    ctx.fillStyle = COLORS.bg;
     ctx.fillRect(0, 0, els.canvas.width, els.canvas.height);
 
     // Scoreboard: the first two logical rows mimic the space above

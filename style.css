@@ -33,7 +33,7 @@ body {
 
 .dos-window {
   border: 3px solid var(--gray);
-  background: var(--black);
+  background: #0000aa;
   box-shadow: 8px 8px 0 #050505;
 }
 
@@ -128,7 +128,7 @@ canvas {
   width: 100%;
   height: auto;
   aspect-ratio: 8 / 5;
-  background: #000;
+  background: #0000aa;
   image-rendering: pixelated;
   border: 1px solid #333;
   touch-action: none;
@@ -146,7 +146,7 @@ canvas {
 .overlay-box {
   min-width: min(86%, 410px);
   border: 2px solid var(--white);
-  background: var(--blue);
+  background: #aa0000;
   color: var(--white);
   padding: 18px 20px;
   text-align: center;
@@ -215,4 +215,10 @@ canvas {
   .settings label:not(.check) { grid-template-columns: 1fr; gap: 5px; }
   .mobile-controls { display: flex; }
   .pad { grid-template-columns: repeat(3, min(14vw, 52px)); }
+}
+
+
+/* Intro/settings are kept black, matching the original pre-game screens. */
+#intro {
+  background: #000000;
 }

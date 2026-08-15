@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Nibbles.js — homenaje al QBasic Nibbles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="dos-window" aria-label="Nibbles">
+      <header class="titlebar">NIBBLES.JS</header>
+
+      <div id="intro" class="panel intro">
+        <pre class="logo">N I B B L E S . J S</pre>
+        <p>Recreación para navegador inspirada en el clásico NIBBLES.BAS de QBasic.</p>
+
+        <div class="settings">
+          <label>
+            Jugadores
+            <select id="players">
+              <option value="1" selected>1 jugador</option>
+              <option value="2">2 jugadores</option>
+            </select>
+          </label>
+
+          <label>
+            Habilidad: <output id="skillOut">55</output>
+            <input id="skill" type="range" min="1" max="100" value="55">
+          </label>
+
+          <label class="check">
+            <input id="accelerate" type="checkbox" checked>
+            Aumentar velocidad al pasar de nivel
+          </label>
+        </div>
+
+        <div class="controls-help">
+          <div><strong>Sammy:</strong> flechas</div>
+          <div><strong>Jake:</strong> W A S D</div>
+          <div><strong>P:</strong> pausa</div>
+          <div><strong>R:</strong> reiniciar partida</div>
+        </div>
+
+        <button id="startBtn" class="dos-button">JUGAR</button>
+      </div>
+
+      <div id="gameWrap" class="game-wrap hidden">
+        <canvas id="game" width="800" height="500" aria-label="Tablero de Nibbles"></canvas>
+
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-box">
+            <div id="overlayTitle"></div>
+            <div id="overlayText"></div>
+            <button id="overlayBtn" class="dos-button">CONTINUAR</button>
+          </div>
+        </div>
+
+        <div class="mobile-controls" aria-label="Controles táctiles">
+          <div class="pad">
+            <div></div><button data-control="p1-up">▲</button><div></div>
+            <button data-control="p1-left">◀</button><button data-control="pause">P</button><button data-control="p1-right">▶</button>
+            <div></div><button data-control="p1-down">▼</button><div></div>
+          </div>
+          <div id="p2Pad" class="pad p2 hidden">
+            <div></div><button data-control="p2-up">W</button><div></div>
+            <button data-control="p2-left">A</button><div></div><button data-control="p2-right">D</button>
+            <div></div><button data-control="p2-down">S</button><div></div>
+          </div>
+        </div>
+
+        <div class="below">
+          <button id="menuBtn" class="link-button">Volver al menú</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="nibbles.js"></script>
+</body>
+</html>

@@ -18,15 +18,6 @@ Controles:
 - **R:** reiniciar la partida.
 - En pantallas táctiles aparecen controles en pantalla.
 
-## Publicar en GitHub Pages
-
-1. Creá un repositorio nuevo en GitHub.
-2. Subí `index.html`, `style.css` y `nibbles.js` a la raíz.
-3. En el repositorio: **Settings → Pages**.
-4. En **Build and deployment**, elegí **Deploy from a branch**.
-5. Seleccioná la rama `main` y la carpeta `/ (root)`.
-6. Guardá. GitHub mostrará la URL pública del juego.
-
 ## Fidelidad al original
 
 Esta versión conserva deliberadamente varias ideas del Nibbles original:

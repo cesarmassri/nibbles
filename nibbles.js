@@ -232,15 +232,26 @@
     return Math.max(42, Math.round(235 - skill * 1.78));
   }
 
+  // "Cheat" de desarrollo / acceso directo:
+  //   index.html?level=7
+  // Si el parámetro falta o no es válido, empieza normalmente en nivel 1.
+  function getStartLevel() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = Number.parseInt(params.get("level") || "1", 10);
+    if (!Number.isFinite(raw)) return 1;
+    return Math.max(1, Math.min(99, raw));
+  }
+
   function initGame() {
     stopTimer();
 
     const players = Number(els.players.value);
-    const levelData = makeLevel(1);
+    const startLevel = getStartLevel();
+    const levelData = makeLevel(startLevel);
 
     game = {
       players,
-      level: 1,
+      level: startLevel,
       number: 1,
       food: null,
       walls: levelData.walls,

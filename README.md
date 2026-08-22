@@ -72,3 +72,18 @@ La versión v2 usa la tabla de colores del `NIBBLES.BAS` original en modo color:
 ## Respuesta del teclado (v3)
 
 Los giros adelantan sólo el siguiente paso hasta un máximo de unos 24 ms de espera. Después, el juego vuelve al ritmo elegido. Esto elimina el retardo perceptible sin acelerar permanentemente la serpiente.
+
+
+## Empezar en otro nivel (v4)
+
+Se puede usar un parámetro oculto en la URL:
+
+- `?level=7` empieza directamente en el nivel 7.
+- `?level=3` empieza en el nivel 3.
+- sin `?level=...`, el juego empieza normalmente en el nivel 1.
+
+Ejemplo en GitHub Pages:
+
+`https://TU-USUARIO.github.io/TU-REPO/?level=7`
+
+El parámetro está pensado como un pequeño "cheat" y también sirve para probar niveles durante el desarrollo.

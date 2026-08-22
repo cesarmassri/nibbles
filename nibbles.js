@@ -86,7 +86,10 @@
     }
 
     setDirection(dir) {
-      if (!opposite(this.dir, dir)) this.nextDir = { ...dir };
+      if (opposite(this.dir, dir)) return false;
+      if (this.nextDir.x === dir.x && this.nextDir.y === dir.y) return false;
+      this.nextDir = { ...dir };
+      return true;
     }
 
     get head() { return this.body[0]; }
@@ -514,14 +517,36 @@
     return sign + String(Math.abs(n)).padStart(7, "0");
   }
 
-  function startTimer() {
+  let nextMoveAt = 0;
+
+  function scheduleNextMove(delay = game.tickMs) {
     stopTimer();
-    timer = setInterval(tick, game.tickMs);
+    nextMoveAt = performance.now() + delay;
+    timer = setTimeout(() => {
+      timer = null;
+      tick();
+      if (game && !game.paused && !game.waiting && !game.gameOver) {
+        scheduleNextMove(game.tickMs);
+      }
+    }, delay);
+  }
+
+  function startTimer() {
+    scheduleNextMove(game.tickMs);
   }
 
   function stopTimer() {
-    if (timer) clearInterval(timer);
+    if (timer) clearTimeout(timer);
     timer = null;
+    nextMoveAt = 0;
+  }
+
+  function makeTurnResponsive() {
+    if (!game || game.paused || game.waiting || game.gameOver || !timer) return;
+    const remaining = nextMoveAt - performance.now();
+    const responseDelay = 24;
+    if (remaining > responseDelay) scheduleNextMove(responseDelay);
+    draw();
   }
 
   function resumeGame() {
@@ -580,20 +605,24 @@
     } catch (_) {}
   }
 
+  function requestTurn(snake, dir) {
+    if (snake.setDirection(dir)) makeTurnResponsive();
+  }
+
   function setControl(control) {
     if (!game) return;
     const p1 = game.snakes[0];
     const p2 = game.snakes[1];
 
     const map = {
-      "p1-up":    () => p1.setDirection(DIR.UP),
-      "p1-down":  () => p1.setDirection(DIR.DOWN),
-      "p1-left":  () => p1.setDirection(DIR.LEFT),
-      "p1-right": () => p1.setDirection(DIR.RIGHT),
-      "p2-up":    () => p2.setDirection(DIR.UP),
-      "p2-down":  () => p2.setDirection(DIR.DOWN),
-      "p2-left":  () => p2.setDirection(DIR.LEFT),
-      "p2-right": () => p2.setDirection(DIR.RIGHT),
+      "p1-up":    () => requestTurn(p1, DIR.UP),
+      "p1-down":  () => requestTurn(p1, DIR.DOWN),
+      "p1-left":  () => requestTurn(p1, DIR.LEFT),
+      "p1-right": () => requestTurn(p1, DIR.RIGHT),
+      "p2-up":    () => requestTurn(p2, DIR.UP),
+      "p2-down":  () => requestTurn(p2, DIR.DOWN),
+      "p2-left":  () => requestTurn(p2, DIR.LEFT),
+      "p2-right": () => requestTurn(p2, DIR.RIGHT),
       "pause":    () => togglePause()
     };
 
@@ -620,14 +649,14 @@
     const p1 = game.snakes[0];
     const p2 = game.snakes[1];
 
-    if (k === "arrowup") p1.setDirection(DIR.UP);
-    else if (k === "arrowdown") p1.setDirection(DIR.DOWN);
-    else if (k === "arrowleft") p1.setDirection(DIR.LEFT);
-    else if (k === "arrowright") p1.setDirection(DIR.RIGHT);
-    else if (game.players === 2 && k === "w") p2.setDirection(DIR.UP);
-    else if (game.players === 2 && k === "s") p2.setDirection(DIR.DOWN);
-    else if (game.players === 2 && k === "a") p2.setDirection(DIR.LEFT);
-    else if (game.players === 2 && k === "d") p2.setDirection(DIR.RIGHT);
+    if (k === "arrowup") requestTurn(p1, DIR.UP);
+    else if (k === "arrowdown") requestTurn(p1, DIR.DOWN);
+    else if (k === "arrowleft") requestTurn(p1, DIR.LEFT);
+    else if (k === "arrowright") requestTurn(p1, DIR.RIGHT);
+    else if (game.players === 2 && k === "w") requestTurn(p2, DIR.UP);
+    else if (game.players === 2 && k === "s") requestTurn(p2, DIR.DOWN);
+    else if (game.players === 2 && k === "a") requestTurn(p2, DIR.LEFT);
+    else if (game.players === 2 && k === "d") requestTurn(p2, DIR.RIGHT);
   }, { passive: false });
 
   document.querySelectorAll("[data-control]").forEach(btn => {

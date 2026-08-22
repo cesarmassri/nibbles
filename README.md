@@ -18,6 +18,15 @@ Controles:
 - **R:** reiniciar la partida.
 - En pantallas táctiles aparecen controles en pantalla.
 
+## Publicar en GitHub Pages
+
+1. Creá un repositorio nuevo en GitHub.
+2. Subí `index.html`, `style.css` y `nibbles.js` a la raíz.
+3. En el repositorio: **Settings → Pages**.
+4. En **Build and deployment**, elegí **Deploy from a branch**.
+5. Seleccioná la rama `main` y la carpeta `/ (root)`.
+6. Guardá. GitHub mostrará la URL pública del juego.
+
 ## Fidelidad al original
 
 Esta versión conserva deliberadamente varias ideas del Nibbles original:
@@ -58,3 +67,8 @@ La versión v2 usa la tabla de colores del `NIBBLES.BAS` original en modo color:
 - texto/puntaje: QBasic 15 — blanco
 - fondo de diálogos: QBasic 4 — rojo
 - números: amarillo sobre azul
+
+
+## Respuesta del teclado (v3)
+
+Los giros adelantan sólo el siguiente paso hasta un máximo de unos 24 ms de espera. Después, el juego vuelve al ritmo elegido. Esto elimina el retardo perceptible sin acelerar permanentemente la serpiente.
